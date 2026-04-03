@@ -23,3 +23,24 @@ class ContactInfo(models.Model):
     def get(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
+    
+class Content(models.Model):
+    banner_image = models.ImageField(upload_to='site_content/', blank=True, verbose_name='Картинка баннера')
+    title = models.CharField(max_length=200, blank=True, verbose_name='Заголовок')
+    form_image = models.ImageField(upload_to='site_content/', blank=True, verbose_name='Картинка формы')
+
+    class Meta:
+        verbose_name = 'Контент'
+        verbose_name_plural = 'Контент'
+
+    def __str__(self):
+        return 'Контент'
+
+    def save(self, *args, **kwargs):
+        self.pk = 1  
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj

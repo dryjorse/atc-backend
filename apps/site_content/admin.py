@@ -20,4 +20,4 @@ class ContactInfoAdmin(admin.ModelAdmin):
 
     def redirect_to_edit(self, request):
         obj = ContactInfo.get()
-        return redirect(f'/admin/contacts/contactinfo/{obj.pk}/change/')
+        return redirect(f'/admin/site_content/contactinfo/{obj.pk}/change/')

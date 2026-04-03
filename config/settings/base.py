@@ -22,14 +22,18 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'adminsortable2',
+    'django_filters',
     'apps.tours',
     'apps.reviews',
-    'apps.contacts',
+    'apps.site_content',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -99,3 +103,21 @@ LANGUAGES = [
 ]
 
 LANGUAGE_CODE = 'ru'
+
+REST_FRAMEWORK = {
+    'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend'],
+}
+
+JAZZMIN_SETTINGS = {
+    "site_title": "ATC Admin",
+    "site_header": "ATC",
+    "site_brand": "ATC",
+    "welcome_sign": "Добро пожаловать в ATC",
+    "copyright": "ATC",
+     "order_with_respect_to": [
+        "tours",       
+        "reviews",     
+        "site_content",    
+        "auth",        
+    ],
+}
