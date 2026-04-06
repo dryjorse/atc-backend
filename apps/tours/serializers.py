@@ -16,4 +16,4 @@ class TourDetailSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Tour
-        fields = ['id', 'name', 'description', 'main_image', 'images', 'duration', 'season_start', 'season_end', 'price', 'region']
+        fields = '__all__'

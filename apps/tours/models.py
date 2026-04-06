@@ -1,33 +1,11 @@
 from django.db import models
 from common.validators import image_validator
 from django.core.validators import MinValueValidator, MaxValueValidator
-from common.constants import MIN_DURATION_DAYS, MAX_DURATION_DAYS
-class Tour(models.Model):
-    class Region(models.TextChoices):
-        Bishkek = 'bishkek', 'Бишкек'
-        Chuy = 'chuy', 'Чуй'
-        Talas = 'talas', 'Талас'
-        Issyk_kul = 'issyk_kul', 'Иссык-куль'
-        Naryn = 'naryn', 'Нарын'
-        Jalal_abad = 'jalal_abad', 'Джалал-Абад'
-        Osh = 'osh', 'Ош'
-        Batken = 'batken', 'Баткен'
-        
-    class Season(models.IntegerChoices):
-        JANUARY = 1, 'Январь'
-        FEBRUARY = 2, 'Февраль'
-        MARCH = 3, 'Март'
-        APRIL = 4, 'Апрель'
-        MAY = 5, 'Май'
-        JUNE = 6, 'Июнь'
-        JULY = 7, 'Июль'
-        AUGUST = 8, 'Август'
-        SEPTEMBER = 9, 'Сентябрь'
-        OCTOBER = 10, 'Октябрь'
-        NOVEMBER = 11, 'Ноябрь'
-        DECEMBER = 12, 'Декабрь'
+from .constants import MIN_DURATION_DAYS, MAX_DURATION_DAYS, Season
+from common.constants import Region
 
-    name = models.CharField(max_length=255, verbose_name="Название")
+class Tour(models.Model):
+    name = models.CharField(max_length=255, verbose_name="Название", db_index=True)
     description = models.TextField( verbose_name="Описание")
     main_image = models.ImageField(upload_to='tours/', validators=[image_validator],  verbose_name="Главное изображение")
     duration = models.IntegerField(

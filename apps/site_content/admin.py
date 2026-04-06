@@ -1,23 +1,19 @@
 from django.contrib import admin
-from django.urls import path
-from django.shortcuts import redirect
-from .models import ContactInfo
+from .models import ContactInfo, Content, AboutUs, Video
+from common.admin import SingletonModelAdmin
 
 @admin.register(ContactInfo)
-class ContactInfoAdmin(admin.ModelAdmin):
-    def has_add_permission(self, request):
-        return not ContactInfo.objects.exists()
+class ContactInfoAdmin(SingletonModelAdmin):
+    pass
+    
+@admin.register(Content)
+class ContentAdmin(SingletonModelAdmin):
+    pass
 
-    def has_delete_permission(self, request, obj=None):
-        return False
+@admin.register(AboutUs)
+class AboutUsAdmin(SingletonModelAdmin):
+    pass
 
-    def get_urls(self):
-        urls = super().get_urls()
-        custom = [
-            path('', self.admin_site.admin_view(self.redirect_to_edit))
-        ]
-        return custom + urls
-
-    def redirect_to_edit(self, request):
-        obj = ContactInfo.get()
-        return redirect(f'/admin/site_content/contactinfo/{obj.pk}/change/')
+@admin.register(Video)
+class VideoAdmin(admin.ModelAdmin):
+    list_display = ('name',)

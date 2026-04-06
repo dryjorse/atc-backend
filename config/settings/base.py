@@ -25,9 +25,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'adminsortable2',
     'django_filters',
+    'drf_spectacular',
     'apps.tours',
     'apps.reviews',
     'apps.site_content',
+    'apps.places',
 ]
 
 MIDDLEWARE = [
@@ -66,6 +68,17 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': os.getenv('DB_NAME'),
+#         'USER': os.getenv('DB_USER'),
+#         'PASSWORD': os.getenv('DB_PASSWORD'),
+#         'HOST': os.getenv('DB_HOST', 'localhost'),
+#         'PORT': os.getenv('DB_PORT', '5432'),
+#     }
+# }
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -106,6 +119,7 @@ LANGUAGE_CODE = 'ru'
 
 REST_FRAMEWORK = {
     'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend'],
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
 
 JAZZMIN_SETTINGS = {
@@ -115,9 +129,18 @@ JAZZMIN_SETTINGS = {
     "welcome_sign": "Добро пожаловать в ATC",
     "copyright": "ATC",
      "order_with_respect_to": [
-        "tours",       
+        "tours",   
+        "places",    
         "reviews",     
         "site_content",    
         "auth",        
     ],
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'ATC API',
+    'DESCRIPTION': 'API для ATC проекта',
+    'VERSION': '1.0.0',
+    'SCHEMA_PATH_PREFIX': '/api/',
+     'SERVE_INCLUDE_SCHEMA': False,  
 }
